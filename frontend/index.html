@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Expense Tracker</h1>
+      <p>Manage your money smartly!</p>
+    </header>
+
+    <section id="authSection" class="form-section auth-section">
+      <h2 id="authTitle">Login to your account</h2>
+      <p id="authMessage" class="status-message" role="status"></p>
+      <form id="authForm">
+        <div id="nameField" class="hidden">
+          <label for="authName">Name</label>
+          <input type="text" id="authName" placeholder="Your name" autocomplete="name">
+        </div>
+        <label for="authEmail">Email</label>
+        <input type="email" id="authEmail" placeholder="Enter your email" autocomplete="email" required>
+        <label for="authPassword">Password</label>
+        <input type="password" id="authPassword" placeholder="Enter password" minlength="6" autocomplete="current-password" required>
+        <button type="submit" id="authSubmit">Login</button>
+      </form>
+      <p class="auth-switch"><span id="authSwitchText">New here?</span>
+        <button type="button" class="text-button" id="authSwitch">Create an account</button>
+      </p>
+    </section>
+
+    <main id="appSection" class="hidden">
+      <div class="welcome-row">
+        <p id="welcomeText"></p>
+        <button type="button" id="logoutButton" class="secondary-btn">Logout</button>
+      </div>
+      <section class="dashboard">
+        <div class="card balance"><h3>Total Balance</h3><h2 id="totalBalance">₹0.00</h2></div>
+        <div class="card income"><h3>Total Income</h3><h2 id="totalIncome">₹0.00</h2></div>
+        <div class="card expense"><h3>Total Expenses</h3><h2 id="totalExpense">₹0.00</h2></div>
+      </section>
+      <section class="form-section">
+        <h2>Add New Transaction</h2>
+        <p id="appMessage" class="status-message" role="status"></p>
+        <form id="transactionForm">
+          <label for="description">Description</label>
+          <input type="text" id="description" placeholder="Enter description" required maxlength="120">
+          <label for="amount">Amount (₹)</label>
+          <input type="number" id="amount" placeholder="Enter amount" min="0.01" step="0.01" required>
+          <label for="type">Transaction Type</label>
+          <select id="type" required><option value="income">Income</option><option value="expense" selected>Expense</option></select>
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="">Select Category</option><option value="Food">Food</option><option value="Travel">Travel</option>
+            <option value="Shopping">Shopping</option><option value="Education">Education</option><option value="Bills">Bills</option>
+            <option value="Entertainment">Entertainment</option><option value="Salary">Salary</option><option value="Other">Other</option>
+          </select>
+          <label for="date">Date</label>
+          <input type="date" id="date" required>
+          <button type="submit">Add Transaction</button>
+        </form>
+      </section>
+      <section class="history-section">
+        <h2>Transaction History</h2>
+        <select id="filterType" aria-label="Filter transactions">
+          <option value="all">All Transactions</option><option value="income">Income Only</option><option value="expense">Expenses Only</option>
+        </select>
+        <div id="transactionList"><p class="empty-message">Loading transactions…</p></div>
+      </section>
+    </main>
+  </div>
+  <script src="config.js"></script>
+  <script src="api.js" defer></script>
+</body>
+</html>
